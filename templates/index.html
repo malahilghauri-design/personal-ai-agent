@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Malahil's AI Agent</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Arial, sans-serif; background: #f6f6f4; color: #1c1c1c; }
+  header { background: #14213d; color: #fff; padding: 14px 18px; }
+  header h1 { margin: 0; font-size: 19px; }
+  header p { margin: 3px 0 0; font-size: 13px; color: #c9d2e3; }
+  #status { padding: 8px 18px; font-size: 13px; background: #fff3cd; color: #5c4a00; display: none; }
+  #chat { max-width: 760px; margin: 0 auto; padding: 16px 12px 120px; }
+  .msg { max-width: 85%; padding: 10px 13px; margin: 8px 0; border-radius: 12px; line-height: 1.5; white-space: pre-wrap; word-wrap: break-word; }
+  .user { background: #14213d; color: #fff; margin-left: auto; }
+  .assistant { background: #fff; border: 1px solid #ddd; }
+  .error { background: #fdecea; border: 1px solid #f5c6cb; color: #7a1f1f; }
+  #composer { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #ddd; padding: 10px; }
+  #composer .row { max-width: 760px; margin: 0 auto; display: flex; gap: 8px; }
+  #input { flex: 1; font-size: 16px; padding: 11px 12px; border: 1px solid #bbb; border-radius: 10px; }
+  #send { font-size: 16px; padding: 11px 18px; border: 0; border-radius: 10px; background: #14213d; color: #fff; cursor: pointer; }
+  #send:disabled { opacity: 0.6; cursor: wait; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Malahil's AI Agent</h1>
+  <p>Your personal assistant. Ask about your notes, projects, deadlines, or drafts.</p>
+</header>
+<div id="status"></div>
+<div id="chat"></div>
+<div id="composer">
+  <div class="row">
+    <input id="input" type="text" placeholder="Type your message..." autocomplete="off">
+    <button id="send">Send</button>
+  </div>
+</div>
+<script>
+  const chat = document.getElementById('chat');
+  const input = document.getElementById('input');
+  const sendBtn = document.getElementById('send');
+  const statusBox = document.getElementById('status');
+  let history = [];
+
+  function addMsg(text, cls) {
+    const div = document.createElement('div');
+    div.className = 'msg ' + cls;
+    div.textContent = text;
+    chat.appendChild(div);
+    window.scrollTo(0, document.body.scrollHeight);
+  }
+
+  fetch('/api/status').then(r => r.json()).then(s => {
+    if (!s.key_configured) {
+      statusBox.style.display = 'block';
+      statusBox.textContent = 'No Groq API key set yet. Add your free key to the .env file (see README.md), then restart the app.';
+    }
+  }).catch(() => {});
+
+  async function send() {
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    sendBtn.disabled = true;
+    addMsg(text, 'user');
+    history.push({ role: 'user', content: text });
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, history: history.slice(0, -1) })
+      });
+      const data = await res.json();
+      if (data.error) {
+        addMsg(data.error, 'error');
+      } else {
+        addMsg(data.reply, 'assistant');
+        history.push({ role: 'assistant', content: data.reply });
+      }
+    } catch (e) {
+      addMsg('Could not reach the server. Is the app running?', 'error');
+    }
+    sendBtn.disabled = false;
+    input.focus();
+  }
+
+  sendBtn.addEventListener('click', send);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') send(); });
+  input.focus();
+</script>
+</body>
+</html>
