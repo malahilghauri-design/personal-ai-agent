@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personal AI Agent by Malahil Ghauri</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b1026;color:#eef0ff;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle at 82% 12%,transparent 0 90px,#818cf833 91px 93px,transparent 94px 150px,#38bdf82b 151px 153px,transparent 154px);pointer-events:none}
+.glow{position:fixed;width:46vw;height:46vw;border-radius:50%;filter:blur(100px);opacity:.32;pointer-events:none;animation:drift 13s ease-in-out infinite alternate}
+.g1{background:#818cf8;right:-14vw;top:-16vw}.g2{background:#38bdf8;left:-18vw;bottom:-22vw;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-5vw,5vh) scale(1.14)}}
+main{position:relative;max-width:1160px;margin:auto;padding:30px 22px 72px}
+.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#aab3e8;font-size:13px;letter-spacing:.13em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:52px 0 30px}
+h1{font-size:clamp(44px,7vw,82px);line-height:.96;margin:0 0 16px}h1 em{font-style:normal;color:#818cf8}
+.tag{font-size:clamp(19px,2.6vw,27px);line-height:1.45;color:#aab3e8;margin:0}
+.scene{background:#171f4ddd;border:2px solid #818cf855;border-radius:26px;padding:20px;box-shadow:0 28px 70px #818cf830;animation:float 6s ease-in-out infinite}
+.scene svg{width:100%;height:auto;display:block}.scene p{text-align:center;font-weight:700;color:#818cf8;margin:8px 0 2px;font-size:18px}
+@keyframes float{50%{transform:translateY(-8px)}}
+.dash{stroke-dasharray:14 10;animation:dash 2.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-48}}
+.pulse{transform-origin:center;animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
+.spin{transform-origin:160px 155px;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.tilt{transform-origin:160px 120px;animation:tilt 4s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(3deg)}}
+.rise{transform-origin:bottom;animation:rise 2.8s ease-in-out infinite}@keyframes rise{50%{transform:scaleY(.82)}}
+.scan{animation:scan 3.4s ease-in-out infinite}@keyframes scan{50%{transform:translateY(165px)}}
+.q{padding:24px;border-left:7px solid #38bdf8;background:#171f4ddd;border-radius:26px;font-size:19px;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:26px 0}
+.card{padding:22px;background:#171f4ddd;border:1px solid #818cf844;border-top:7px solid var(--c);border-radius:26px;transition:.3s}
+.card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 22px 48px #818cf833}
+.card span{color:#aab3e8;text-transform:uppercase;letter-spacing:.1em;font-size:12px}.card strong{display:block;font-size:34px;margin:10px 0 6px;color:var(--c)}.card small{color:#aab3e8;font-size:15px}
+h2{font-size:34px;margin:42px 0 18px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.step{padding:22px;border-radius:26px;background:linear-gradient(150deg,var(--c),#38bdf8);color:#fff;min-height:145px;transition:.3s}
+.step:hover{transform:translateY(-6px) scale(1.02)}.step b{font-size:42px;opacity:.55}.step h3{font-size:22px;margin:10px 0 0}
+table{width:100%;border-collapse:collapse;background:#171f4ddd;border-radius:26px;overflow:hidden}
+th,td{padding:16px;text-align:left;border-bottom:1px solid #818cf833}th{background:#818cf8;color:#fff}tr:hover td{background:#38bdf818}
+.limit{margin-top:34px;padding:22px;border:2px dashed #f472b6;background:#171f4ddd;border-radius:26px;line-height:1.65}
+footer{margin-top:42px;color:#aab3e8;line-height:1.7}footer a{color:#818cf8;font-weight:700}
+.reveal{opacity:0;transform:translateY(24px);transition:.75s}.reveal.on{opacity:1;transform:none}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body><div class="glow g1"></div><div class="glow g2"></div><main>
+<div class="top"><span>Malahil Ghauri</span><span>BS Artificial Intelligence student</span><span>Measured results, honest limits</span></div>
+<section class="hero"><div><h1>Personal AI Agent</h1><p class="tag">A small agent built to learn agent structure properly.</p></div>
+<div class="scene"><svg viewBox="0 0 320 310" role="img" aria-label="orbit illustration"><circle cx="160" cy="155" r="42" fill="#818cf8"/><ellipse class="spin" cx="160" cy="155" rx="125" ry="48" fill="none" stroke="#38bdf8" stroke-width="4"/><ellipse cx="160" cy="155" rx="125" ry="48" fill="none" stroke="#f472b6" stroke-width="3" transform="rotate(55 160 155)"/><circle class="pulse" cx="275" cy="120" r="13" fill="#f472b6"/></svg><p>One small loop, clearly explained</p></div></section>
+<section class="q reveal"><b>Research question.</b> What does a personal agent need first: memory, tools, or a clear loop a student can explain line by line?</section>
+<section class="grid reveal"><article class="card" style="--c:#818cf8"><span>Focus</span><strong>Agent loop</strong><small>explainable</small></article><article class="card" style="--c:#38bdf8"><span>Docs</span><strong>6 core files</strong><small>PRD to MEMORY</small></article><article class="card" style="--c:#f472b6"><span>Style</span><strong>Student built</strong><small>simple and clear</small></article><article class="card" style="--c:#818cf8"><span>Status</span><strong>Learning project</strong><small>honest scope</small></article></section>
+<h2 class="reveal">How it works</h2><section class="steps reveal"><article class="step" style="--c:#818cf8"><b>01</b><h3>Receive the task</h3></article><article class="step" style="--c:#38bdf8"><b>02</b><h3>Plan the steps</h3></article><article class="step" style="--c:#f472b6"><b>03</b><h3>Use a tool</h3></article><article class="step" style="--c:#818cf8"><b>04</b><h3>Report the result</h3></article></section>
+<h2 class="reveal">Measured comparison</h2><section class="reveal"><table><tr><th>Method or set</th><th>Result</th><th>Reading</th></tr><tr><td>Core loop</td><td><b>Plan, act, check</b></td><td>Explainable structure</td></tr><tr><td>Documentation</td><td><b>6 core files</b></td><td>Same standard as other projects</td></tr></table></section>
+<section class="limit reveal"><b>Honest limits.</b> Learning scope project. No benchmark claim is made for this one.</section>
+<footer>Built and measured by Malahil Ghauri, BS AI student at The Islamia University of Bahawalpur. Code, docs, claims ledger and reproduction notes live in the repository.<br>
+<a href="https://github.com/malahilghauri-design/personal-ai-agent">github.com/malahilghauri-design/personal-ai-agent</a></footer></main>
+<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
+</body></html>
