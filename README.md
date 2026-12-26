@@ -105,3 +105,60 @@ Then open http://localhost:5000 in your browser.
   again later.
 - **Phone cannot open the page**: check both devices are on the same Wi-Fi, the
   app is still running on the laptop, and you used the laptop's current IP.
+
+## Interactive demo
+
+Open `demo/index.html` in a browser for a walkthrough of the workflow:
+pick a request (read notes, search files, draft an email, save a
+reminder, check deadlines) and see which tool runs and which guardrail
+applies. The demo is a static page; it does not call the Groq API and
+needs no key.
+
+## Claims and evidence
+
+| Claim | Evidence | Status |
+| --- | --- | --- |
+| Tools only read and write inside the workspace | `_safe_path` checks in `tools.py` resolve every path and reject anything outside the base folder | Supported by code inspection |
+| Email is drafted, never sent | `draft_email` in `tools.py` only writes a file to `drafts/`; there is no send tool | Supported by code inspection |
+| Reminders are saved locally | `add_reminder` appends one line to `reminders.md` with a PKT timestamp | Supported by code inspection |
+| Search skips private and oversized folders | `SKIP_DIRS` in `tools.py` excludes `.venv`, `__pycache__`, `.git`, `node_modules`, `.cache`; only plain-text suffixes are scanned, at most 20 matching lines | Supported by code inspection |
+| The API key stays on your machine | `config.py` reads `GROQ_API_KEY` from the environment or your own `.env` file; nothing uploads it | Supported by code inspection |
+| Answer quality or task success rate | No benchmark has been run | Not claimed |
+
+## Baseline and evaluation status
+
+There is no measured benchmark for this project yet: no labelled task
+set, no baseline comparison and no success-rate number, so none is
+reported here or in the demo. A fair first evaluation would be a small
+labelled set of requests across the four jobs (read, search, draft,
+remind), scored on whether the right tool was called with the right
+arguments, compared against the same model with no tools. Until that
+run exists, quality claims would be invented, and this project does
+not invent numbers.
+
+## Reproducibility
+
+- Python 3.10 or newer; dependencies are listed in
+  `requirements.txt` (flask>=3.0, groq>=0.20, python-dotenv>=1.0).
+- Model: `llama-3.3-70b-versatile` on the Groq free tier by default,
+  overridable with the `GROQ_MODEL` environment variable in
+  `config.py`. Host and port default to `0.0.0.0:5000`.
+- Setup is Steps 1 to 4 above: create a free Groq key, install into a
+  virtual environment, copy `.env.example` to `.env`, run
+  `bash run.sh`, open http://localhost:5000.
+- Note: `.env.example` is referenced above; if it is missing from your
+  copy, create `.env` yourself with one line,
+  `GROQ_API_KEY=your_free_groq_api_key_here`, and replace the value
+  with your key. Never commit `.env`.
+
+## Limitations
+
+- Answers depend on the Groq free tier: daily limits apply, and the
+  model can still be wrong. Drafts and reminders are files you review;
+  nothing is sent or scheduled automatically.
+- Note reading is capped at the first 12,000 characters of a file and
+  search returns at most 20 matching lines, so very long notes can be
+  answered from a partial view.
+- The phone view works only on the same Wi-Fi while the app is running
+  on the laptop. There is no login, so do not expose the port to the
+  public internet.

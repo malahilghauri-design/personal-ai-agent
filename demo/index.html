@@ -1,49 +1,101 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Personal AI Agent — interactive demo by Malahil Ghauri">
 <title>Personal AI Agent by Malahil Ghauri</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b1026;color:#eef0ff;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(circle at 82% 12%,transparent 0 90px,#818cf833 91px 93px,transparent 94px 150px,#38bdf82b 151px 153px,transparent 154px);pointer-events:none}
-.glow{position:fixed;width:46vw;height:46vw;border-radius:50%;filter:blur(100px);opacity:.32;pointer-events:none;animation:drift 13s ease-in-out infinite alternate}
-.g1{background:#818cf8;right:-14vw;top:-16vw}.g2{background:#38bdf8;left:-18vw;bottom:-22vw;animation-delay:-6s}
-@keyframes drift{to{transform:translate(-5vw,5vh) scale(1.14)}}
-main{position:relative;max-width:1160px;margin:auto;padding:30px 22px 72px}
-.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:#aab3e8;font-size:13px;letter-spacing:.13em;text-transform:uppercase}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:52px 0 30px}
-h1{font-size:clamp(44px,7vw,82px);line-height:.96;margin:0 0 16px}h1 em{font-style:normal;color:#818cf8}
-.tag{font-size:clamp(19px,2.6vw,27px);line-height:1.45;color:#aab3e8;margin:0}
-.scene{background:#171f4ddd;border:2px solid #818cf855;border-radius:26px;padding:20px;box-shadow:0 28px 70px #818cf830;animation:float 6s ease-in-out infinite}
-.scene svg{width:100%;height:auto;display:block}.scene p{text-align:center;font-weight:700;color:#818cf8;margin:8px 0 2px;font-size:18px}
-@keyframes float{50%{transform:translateY(-8px)}}
-.dash{stroke-dasharray:14 10;animation:dash 2.4s linear infinite}@keyframes dash{to{stroke-dashoffset:-48}}
-.pulse{transform-origin:center;animation:pulse 2.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.45}}
-.spin{transform-origin:160px 155px;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.tilt{transform-origin:160px 120px;animation:tilt 4s ease-in-out infinite}@keyframes tilt{50%{transform:rotate(3deg)}}
-.rise{transform-origin:bottom;animation:rise 2.8s ease-in-out infinite}@keyframes rise{50%{transform:scaleY(.82)}}
-.scan{animation:scan 3.4s ease-in-out infinite}@keyframes scan{50%{transform:translateY(165px)}}
-.q{padding:24px;border-left:7px solid #38bdf8;background:#171f4ddd;border-radius:26px;font-size:19px;line-height:1.65}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin:26px 0}
-.card{padding:22px;background:#171f4ddd;border:1px solid #818cf844;border-top:7px solid var(--c);border-radius:26px;transition:.3s}
-.card:hover{transform:translateY(-7px) rotate(-.5deg);box-shadow:0 22px 48px #818cf833}
-.card span{color:#aab3e8;text-transform:uppercase;letter-spacing:.1em;font-size:12px}.card strong{display:block;font-size:34px;margin:10px 0 6px;color:var(--c)}.card small{color:#aab3e8;font-size:15px}
-h2{font-size:34px;margin:42px 0 18px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.step{padding:22px;border-radius:26px;background:linear-gradient(150deg,var(--c),#38bdf8);color:#fff;min-height:145px;transition:.3s}
-.step:hover{transform:translateY(-6px) scale(1.02)}.step b{font-size:42px;opacity:.55}.step h3{font-size:22px;margin:10px 0 0}
-table{width:100%;border-collapse:collapse;background:#171f4ddd;border-radius:26px;overflow:hidden}
-th,td{padding:16px;text-align:left;border-bottom:1px solid #818cf833}th{background:#818cf8;color:#fff}tr:hover td{background:#38bdf818}
-.limit{margin-top:34px;padding:22px;border:2px dashed #f472b6;background:#171f4ddd;border-radius:26px;line-height:1.65}
-footer{margin-top:42px;color:#aab3e8;line-height:1.7}footer a{color:#818cf8;font-weight:700}
-.reveal{opacity:0;transform:translateY(24px);transition:.75s}.reveal.on{opacity:1;transform:none}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-</style></head><body><div class="glow g1"></div><div class="glow g2"></div><main>
-<div class="top"><span>Malahil Ghauri</span><span>BS Artificial Intelligence student</span><span>Measured results, honest limits</span></div>
-<section class="hero"><div><h1>Personal AI Agent</h1><p class="tag">A small agent built to learn agent structure properly.</p></div>
-<div class="scene"><svg viewBox="0 0 320 310" role="img" aria-label="orbit illustration"><circle cx="160" cy="155" r="42" fill="#818cf8"/><ellipse class="spin" cx="160" cy="155" rx="125" ry="48" fill="none" stroke="#38bdf8" stroke-width="4"/><ellipse cx="160" cy="155" rx="125" ry="48" fill="none" stroke="#f472b6" stroke-width="3" transform="rotate(55 160 155)"/><circle class="pulse" cx="275" cy="120" r="13" fill="#f472b6"/></svg><p>One small loop, clearly explained</p></div></section>
-<section class="q reveal"><b>Research question.</b> What does a personal agent need first: memory, tools, or a clear loop a student can explain line by line?</section>
-<section class="grid reveal"><article class="card" style="--c:#818cf8"><span>Focus</span><strong>Agent loop</strong><small>explainable</small></article><article class="card" style="--c:#38bdf8"><span>Docs</span><strong>6 core files</strong><small>PRD to MEMORY</small></article><article class="card" style="--c:#f472b6"><span>Style</span><strong>Student built</strong><small>simple and clear</small></article><article class="card" style="--c:#818cf8"><span>Status</span><strong>Learning project</strong><small>honest scope</small></article></section>
-<h2 class="reveal">How it works</h2><section class="steps reveal"><article class="step" style="--c:#818cf8"><b>01</b><h3>Receive the task</h3></article><article class="step" style="--c:#38bdf8"><b>02</b><h3>Plan the steps</h3></article><article class="step" style="--c:#f472b6"><b>03</b><h3>Use a tool</h3></article><article class="step" style="--c:#818cf8"><b>04</b><h3>Report the result</h3></article></section>
-<h2 class="reveal">Measured comparison</h2><section class="reveal"><table><tr><th>Method or set</th><th>Result</th><th>Reading</th></tr><tr><td>Core loop</td><td><b>Plan, act, check</b></td><td>Explainable structure</td></tr><tr><td>Documentation</td><td><b>6 core files</b></td><td>Same standard as other projects</td></tr></table></section>
-<section class="limit reveal"><b>Honest limits.</b> Learning scope project. No benchmark claim is made for this one.</section>
-<footer>Built and measured by Malahil Ghauri, BS AI student at The Islamia University of Bahawalpur. Code, docs, claims ledger and reproduction notes live in the repository.<br>
-<a href="https://github.com/malahilghauri-design/personal-ai-agent">github.com/malahilghauri-design/personal-ai-agent</a></footer></main>
-<script>const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{threshold:.1});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));</script>
-</body></html>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.6}
+.skip{position:absolute;left:-999px;top:0;padding:10px 16px;z-index:99;font-weight:700}
+.skip:focus{left:12px;top:12px}
+nav{position:sticky;top:0;z-index:50;display:flex;gap:18px;flex-wrap:wrap;align-items:center;padding:12px 22px;backdrop-filter:blur(10px)}
+nav .brand{font-weight:800;margin-right:auto}nav a{text-decoration:none;font-weight:600;font-size:15px}
+main{max-width:1120px;margin:auto;padding:0 22px 72px}section{padding:34px 0 8px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:52px 0 26px}
+h1{font-size:clamp(40px,6.5vw,72px);line-height:1.02;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 12px;letter-spacing:-.01em}h3{margin:0 0 8px}
+.tag{font-size:clamp(18px,2.4vw,23px);margin:0}
+.scene{padding:20px}.scene svg{width:100%;height:auto;display:block}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+button{font:inherit;font-weight:700;padding:10px 18px;border-radius:999px;cursor:pointer;border:2px solid transparent;transition:transform .15s,background .15s,color .15s}
+button:hover{transform:translateY(-2px)}button[aria-pressed="true"]{outline:3px solid currentColor;outline-offset:2px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.panel{padding:24px;margin:14px 0}.big{font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.05}
+.bar-row{display:grid;grid-template-columns:170px 1fr 92px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.bar{height:20px;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;transition:width .6s ease}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+caption{text-align:left;font-weight:700;padding:8px 0}th,td{padding:10px 12px;text-align:left;vertical-align:top}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{padding:20px}.muted{opacity:.78}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+footer{padding:30px 22px;text-align:center;font-size:14px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:30px}.bar-row{grid-template-columns:110px 1fr 74px;font-size:13px}table{font-size:13px}th,td{padding:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+body{font-family:Georgia,'Times New Roman',serif;background:#faf6ec;color:#2b2118}
+nav{background:#faf6ecf2;border-bottom:2px solid #d9c9a3}.skip{background:#2b2118;color:#faf6ec}
+nav a{color:#8a5a1e}h1 em{font-style:italic;color:#b3541e}.tag{color:#5c4a33}
+.scene{background:#fffdf6;border:2px solid #d9c9a3;border-radius:6px;box-shadow:8px 8px 0 #e8dcc0}
+.panel,.card{background:#fffdf6;border:1.5px solid #d9c9a3;border-radius:6px}
+button{background:#fffdf6;color:#8a5a1e;border-color:#b3541e}button[aria-pressed="true"]{background:#b3541e;color:#fff}
+th{background:#f1e6cb}th,td{border-bottom:1px solid #e3d5b3}.honest{border-left:6px solid #b3541e}
+.orbit{transform-origin:160px 140px;animation:spin 18s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.bob{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-7px)}}
+.dash{stroke-dasharray:7 7;animation:dash 2s linear infinite}@keyframes dash{to{stroke-dashoffset:-28}}
+</style></head>
+<body><a class="skip" href="#main">Skip to main content</a>
+<nav aria-label="Demo sections"><span class="brand">Personal AI Agent</span><a href="#workflow">Workflow</a><a href="#tools">Tools</a><a href="#honesty">Honest status</a><a href="#run">Run it</a></nav>
+<main id="main">
+<div class="hero"><div><h1>A small assistant that stays <em>on your laptop</em></h1>
+<p class="tag">It reads your notes, searches your project files, saves email drafts and reminders — and never sends, pushes or pays for anything. Powered by the free Groq API.</p></div>
+<div class="scene"><svg viewBox="0 0 320 280" role="img" aria-label="Animated illustration of a laptop assistant with notes, a draft and a reminder orbiting it">
+<circle cx="160" cy="140" r="118" fill="none" stroke="#d9c9a3" stroke-width="2" class="dash"/>
+<g class="orbit"><circle cx="160" cy="22" r="17" fill="#b3541e"/><text x="160" y="28" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">N</text>
+<circle cx="278" cy="140" r="17" fill="#2e7d6b"/><text x="278" y="146" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">D</text>
+<circle cx="160" cy="258" r="17" fill="#8a5a1e"/><text x="160" y="264" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">R</text>
+<circle cx="42" cy="140" r="17" fill="#5b6abf"/><text x="42" y="146" text-anchor="middle" font-size="15" fill="#fff" font-weight="bold">S</text></g>
+<g class="bob"><rect x="95" y="92" width="130" height="88" rx="10" fill="#2b2118"/><rect x="105" y="102" width="110" height="68" rx="6" fill="#faf6ec"/>
+<rect x="118" y="116" width="62" height="9" rx="4" fill="#b3541e"/><rect x="118" y="133" width="84" height="9" rx="4" fill="#d9c9a3"/><rect x="118" y="150" width="48" height="9" rx="4" fill="#2e7d6b"/>
+<rect x="82" y="180" width="156" height="12" rx="6" fill="#8a5a1e"/><circle cx="160" cy="136" r="0" fill="none"/></g>
+<text x="160" y="222" text-anchor="middle" font-size="14" fill="#5c4a33" font-family="Georgia,serif">notes · drafts · reminders · search</text></svg></div></div>
+<section id="workflow"><h2>Try the workflow</h2>
+<p>Pick a request. This explorer shows exactly what the agent does with it, step by step, using the real tools in <code>tools.py</code>. It is a walkthrough, not a live chat.</p>
+<div class="btns" role="group" aria-label="Choose a request">
+<button data-k="notes" aria-pressed="true">Read my notes</button>
+<button data-k="search" aria-pressed="false">Search my files</button>
+<button data-k="draft" aria-pressed="false">Draft an email</button>
+<button data-k="reminder" aria-pressed="false">Save a reminder</button>
+<button data-k="time" aria-pressed="false">What is due this week?</button></div>
+<div class="panel" aria-live="polite"><h3 id="w-title"></h3><p id="w-ask" class="muted"></p><ol id="w-steps"></ol><p><strong>Guardrail:</strong> <span id="w-guard"></span></p></div></section>
+<section id="tools"><h2>The six tools</h2>
+<table><caption>Every tool the agent can call, from tools.py</caption>
+<thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">Writes?</th></tr></thead><tbody>
+<tr><td><code>list_notes</code></td><td>Lists Notes-*.md files in your_files</td><td>No</td></tr>
+<tr><td><code>read_note</code></td><td>Reads one notes file (first 12,000 characters)</td><td>No</td></tr>
+<tr><td><code>search_workspace</code></td><td>Searches plain-text workspace files, up to 20 matching lines</td><td>No</td></tr>
+<tr><td><code>draft_email</code></td><td>Saves a draft file in drafts/ — never sends it</td><td>Draft file only</td></tr>
+<tr><td><code>add_reminder</code></td><td>Appends a reminder to reminders.md</td><td>reminders.md only</td></tr>
+<tr><td><code>current_time</code></td><td>Reports the current date and time in Pakistan (PKT)</td><td>No</td></tr>
+</tbody></table></section>
+<section id="honesty"><h2>What is measured — and what is not</h2>
+<div class="panel honest"><p class="big">No benchmark yet.</p>
+<p>This project has no accuracy benchmark, no baseline comparison and no measured success rate, so this page shows none. Inventing a score for a personal assistant would be exactly the kind of claim the agent itself is told never to make. What can be checked today is behaviour: the path checks in <code>tools.py</code> keep every read and write inside the workspace, drafts are saved rather than sent, and the API key stays in your own <code>.env</code> file.</p>
+<p>A fair next step would be a small labelled set of requests — read, search, draft, remind — scored on whether the right tool was called with the right arguments, against a no-tools baseline. Until that run exists, there is no number to report.</p></div>
+<div class="grid">
+<div class="card"><h3>Runs locally</h3><p>Flask server on your laptop at localhost:5000, reachable from your phone on the same Wi-Fi.</p></div>
+<div class="card"><h3>Free to run</h3><p>Groq free tier, model llama-3.3-70b-versatile by default, changeable in config.</p></div>
+<div class="card"><h3>Human sends</h3><p>Every draft waits in drafts/ for you to read and send yourself.</p></div></div></section>
+<section id="run"><h2>Run it</h2><div class="panel"><p><code>python3 -m venv .venv</code> · <code>pip install -r requirements.txt</code> · copy <code>.env.example</code> to <code>.env</code> and add your free Groq key · <code>bash run.sh</code> · open <code>http://localhost:5000</code>. Full steps are in the README.</p></div></section>
+</main>
+<footer>Built by Malahil Ghauri · BS Artificial Intelligence, Islamia University of Bahawalpur</footer>
+<script>
+var D={
+notes:{t:"Read my notes",a:"\u201cWhat is in my Analyze Data notes?\u201d",s:["The model calls list_notes to see which Notes-*.md files exist.","It calls read_note with the matching file name.","It answers from that file's text, and says so if the answer is not there."],g:"The path is resolved and checked to stay inside the notes folder before anything is read."},
+search:{t:"Search my files",a:"\u201cFind where I wrote about RAGuard.\u201d",s:["The model calls search_workspace with the query.","Only plain-text files (.md, .txt, .py, .json, .csv, .html, .yaml) are scanned; .venv, .git and caches are skipped.","Up to 20 matching lines come back with their file paths."],g:"Search never leaves the workspace folder, and private or oversized folders are skipped by name."},
+draft:{t:"Draft an email",a:"\u201cDraft an email to my professor asking for the acceptance letter.\u201d",s:["The model writes the draft text.","draft_email saves it as a dated Markdown file in drafts/.","You open it, edit it, and send it yourself if you agree with it."],g:"There is no send tool at all. The agent cannot send email, push to GitHub or pay for anything."},
+reminder:{t:"Save a reminder",a:"\u201cRemind me to submit the form by 14 December.\u201d",s:["The model calls add_reminder with the text and date.","One line is appended to reminders.md with a PKT timestamp.","You can read or tick it off in that file any time."],g:"The only file this tool can touch is reminders.md inside the project folder."},
+time:{t:"What is due this week?",a:"\u201cWhat are my deadlines this week?\u201d",s:["current_time gives today's date in Pakistan time.","search_workspace looks for deadline mentions in your files.","The answer combines the two and names the files it used."],g:"If nothing in your files mentions a deadline, it says it does not know instead of inventing one."}};
+function show(k){var d=D[k];document.getElementById('w-title').textContent=d.t;
+document.getElementById('w-ask').textContent='You ask: '+d.a;
+document.getElementById('w-steps').innerHTML=d.s.map(function(s){return '<li>'+s+'</li>'}).join('');
+document.getElementById('w-guard').textContent=d.g;
+document.querySelectorAll('[data-k]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false')});}
+document.querySelectorAll('[data-k]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.k)})});
+show('notes');
+</script></body></html>
